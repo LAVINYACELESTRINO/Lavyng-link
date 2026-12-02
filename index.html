@@ -140,7 +140,7 @@ class Component extends DCLogic {
   });
   // reveal: cada seção aparece ao entrar na tela
   if ('IntersectionObserver' in window){
-    var els=[].slice.call(document.querySelectorAll('[data-rv] > *, dc-import')).map(function(el){return el.localName==='dc-import'?(el.parentElement||el):el;}).filter(function(el,i,arr){return arr.indexOf(el)===i;});
+    var els=[].slice.call(document.querySelectorAll('main > header, main > section, main > footer, dc-import')).map(function(el){return el.localName==='dc-import'?(el.parentElement||el):el;}).filter(function(el,i,arr){return arr.indexOf(el)===i;});
     var rv=new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rv.unobserve(e.target); } });
     },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
