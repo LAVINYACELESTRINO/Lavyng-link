@@ -28,6 +28,10 @@ section{scroll-margin-top:72px}
 .lv-pill{padding:11px 16px;border-radius:999px;font-weight:700;font-size:13px;opacity:.5;transform:scale(.96);transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease;box-shadow:0 0 0 0 transparent}
 .lv-pill.on{opacity:1;transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(19,19,22,.35)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lv-pill{transition:none}}
+.lv-rv{opacity:1!important;transform:none!important;transition:none!important}
+html{scroll-snap-type:y proximity}
+section#easy,section#consultoria,section#loja{min-height:calc(100vh - 72px);justify-content:center;scroll-snap-align:start;transition:none;will-change:opacity,transform}
+
 </style>
 </helmet>
 <div style="min-height:100vh;background:transparent;font-family:Arial,Helvetica,sans-serif;color:#131316;display:flex;justify-content:center">
@@ -113,36 +117,37 @@ class Component extends DCLogic {
 <script>
 (function(){
   var pills=[].slice.call(document.querySelectorAll('.lv-pill'));
-  var sections=['easy','consultoria','loja'].map(function(id){return document.getElementById(id);}).filter(Boolean);
-  function setActive(id){
-    pills.forEach(function(p){ p.classList.toggle('on', p.dataset.target===id); });
+  var steps=['easy','consultoria','loja'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var bar=document.querySelector('.lv-bar');
+  function barH(){ return bar ? bar.getBoundingClientRect().height : 0; }
+  function setActive(id){ pills.forEach(function(p){ p.classList.toggle('on', p.dataset.target===id); }); }
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight, c=vh/2+barH()/2, best=null, bd=1e9;
+    steps.forEach(function(s){
+      var r=s.getBoundingClientRect();
+      var d=((r.top+r.height/2)-c)/vh;
+      var a=Math.max(0,1-Math.abs(d)*1.6);
+      s.style.opacity=(0.12+0.88*a).toFixed(3);
+      s.style.transform='translateY('+(d*28).toFixed(1)+'px) scale('+(0.97+0.03*a).toFixed(3)+')';
+      if(Math.abs(d)<bd){ bd=Math.abs(d); best=s.id; }
+    });
+    if(best) setActive(best);
   }
-  if ('IntersectionObserver' in window && sections.length){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting) setActive(e.target.id); });
-    },{rootMargin:'-40% 0px -55% 0px',threshold:0});
-    sections.forEach(function(sec){ io.observe(sec); });
-  }
-  setActive('easy');
+  function req(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, {passive:true});
+  window.addEventListener('resize', req);
   pills.forEach(function(p){
     p.addEventListener('click', function(ev){
-      var target=document.getElementById(p.dataset.target);
-      if(!target) return;
+      var t=document.getElementById(p.dataset.target);
+      if(!t) return;
       ev.preventDefault();
-      target.scrollIntoView({behavior:'smooth', block:'start'});
+      var top=t.getBoundingClientRect().top + window.pageYOffset - barH() - 8;
+      window.scrollTo({top:top, behavior:'smooth'});
       setActive(p.dataset.target);
     });
   });
-  // reveal: cada seção aparece ao entrar na tela
-  if ('IntersectionObserver' in window){
-    var els=[].slice.call(document.querySelectorAll('[data-rv] > *, dc-import')).map(function(el){return el.localName==='dc-import'?(el.parentElement||el):el;}).filter(function(el,i,arr){return arr.indexOf(el)===i;});
-    var rv=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rv.unobserve(e.target); } });
-    },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
-    setTimeout(function(){
-      els.forEach(function(el){ el.classList.add('lv-rv'); rv.observe(el); });
-    },300);
-  }
   // mockups: ajusta o zoom dos celulares à largura da tela
   function fit(){
     document.querySelectorAll('div[style*="border-radius:35px"]').forEach(function(f){
@@ -153,7 +158,8 @@ class Component extends DCLogic {
       if(Math.abs(nz-z)>0.01){ f.style.zoom=nz; f.dataset.lvZoom=nz; }
     });
   }
-  setInterval(fit,500); window.addEventListener('resize',fit);
+  setInterval(fit,500);
+  setActive('easy'); update();
 })();
 </script>
 </body>
