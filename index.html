@@ -31,7 +31,7 @@ section{scroll-margin-top:72px}
 </style>
 </helmet>
 <div style="min-height:100vh;background:transparent;font-family:Arial,Helvetica,sans-serif;color:#131316;display:flex;justify-content:center">
-<main style="width:100%;max-width:440px;box-sizing:border-box;padding:28px 16px 48px;display:flex;flex-direction:column;gap:20px">
+<main style="width:100%;max-width:min(92vw,720px);box-sizing:border-box;padding:28px 16px 48px;display:flex;flex-direction:column;gap:20px">
 <div class="lv-bar" aria-label="Navegação das seções">
 <a href="#easy" data-target="easy" class="lv-pill" style="background:#131316;color:#fff">Lavyng<span style="color:#FC4C0F">Easy</span></a>
 <a href="#consultoria" data-target="consultoria" class="lv-pill" style="background:#BDB6F2;color:#131316">Consultoria</a>
@@ -149,7 +149,7 @@ class Component extends DCLogic {
       var z=parseFloat(f.dataset.lvZoom||'1');
       var w=f.getBoundingClientRect().width/z;
       if(!w) return;
-      var nz=270/w;
+      var box=f.closest('main')||document.body; var W=box.clientWidth-32; var target=Math.min(Math.max(W*0.75,220),340); var nz=target/w;
       if(Math.abs(nz-z)>0.01){ f.style.zoom=nz; f.dataset.lvZoom=nz; }
     });
   }
