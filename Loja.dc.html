@@ -20,37 +20,37 @@ body{margin:0}
 .lj-marq{animation:ljmarq 14s linear infinite}
 </style>
 </helmet>
-<div style="width:300px;height:600px;position:relative;overflow:hidden;border-radius:35px;border:6px solid #171717;background:#fff;color:#111;font-family:'Plus Jakarta Sans',Arial,sans-serif;box-sizing:border-box">
+<div data-cq="1" style="width:min(calc(100vw - 64px),340px,calc((100dvh - 120px) / 2));aspect-ratio:1/2;height:auto;container-type:inline-size;position:relative;overflow:hidden;border-radius:35px;border:6px solid #171717;background:#fff;color:#111;font-family:'Plus Jakarta Sans',Arial,sans-serif;box-sizing:border-box">
 
 <div style="position:absolute;left:0;right:0;top:0;z-index:2;background:#fff">
-<div style="height:30px;overflow:hidden;background:#111;display:flex;align-items:center"><div class="lj-marq" style="display:flex;width:max-content;white-space:nowrap;font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#fff"><span style="padding:0 16px">Pix com o menor preço</span><span style="padding:0 16px">Retirada grátis em Fernandópolis, Carneirinho e São Sebastião</span><span style="padding:0 16px">Pix com o menor preço</span><span style="padding:0 16px">Retirada grátis em Fernandópolis, Carneirinho e São Sebastião</span></div></div>
-<div style="height:50px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;padding:0 14px">
-<button type="button" aria-label="Voltar ao início" onClick="{{goHome}}" style="border:0;background:none;padding:6px;cursor:pointer;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="{{leftIcon}}"></path></svg></button>
-<span style="font-size:19px;font-weight:700;letter-spacing:.25em;padding-left:.25em">LAVYNG</span>
-<button type="button" aria-label="Sacola" onClick="{{goBag}}" style="position:relative;border:0;background:none;padding:6px;cursor:pointer;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"></path></svg><sc-if value="{{hasBag}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:0;right:0;min-width:16px;height:16px;border-radius:999px;background:#111;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">{{bagCount}}</span></sc-if></button>
+<div style="height:calc(30*100cqw/300);overflow:hidden;background:#111;display:flex;align-items:center"><div class="lj-marq" style="display:flex;width:max-content;white-space:nowrap;font-size:calc(10*100cqw/300);font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#fff"><span style="padding:0 calc(16*100cqw/300)">Pix com o menor preço</span><span style="padding:0 calc(16*100cqw/300)">Retirada grátis em Fernandópolis, Carneirinho e São Sebastião</span><span style="padding:0 calc(16*100cqw/300)">Pix com o menor preço</span><span style="padding:0 calc(16*100cqw/300)">Retirada grátis em Fernandópolis, Carneirinho e São Sebastião</span></div></div>
+<div style="height:calc(50*100cqw/300);border-bottom:calc(1*100cqw/300) solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;padding:0 calc(14*100cqw/300)">
+<button type="button" aria-label="Voltar ao início" onClick="{{goHome}}" style="border:0;background:none;padding:calc(6*100cqw/300);cursor:pointer;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="{{leftIcon}}"></path></svg></button>
+<span style="font-size:calc(19*100cqw/300);font-weight:700;letter-spacing:.25em;padding-left:.25em">LAVYNG</span>
+<button type="button" aria-label="Sacola" onClick="{{goBag}}" style="position:relative;border:0;background:none;padding:calc(6*100cqw/300);cursor:pointer;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"></path></svg><sc-if value="{{hasBag}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:0;right:0;min-width:calc(16*100cqw/300);height:calc(16*100cqw/300);border-radius:calc(999*100cqw/300);background:#111;color:#fff;font-size:calc(10*100cqw/300);font-weight:700;display:flex;align-items:center;justify-content:center">{{bagCount}}</span></sc-if></button>
 </div>
 </div>
 
-<div class="lj-scroll" style="position:absolute;inset:0;overflow-y:auto;padding-top:80px">
+<div class="lj-scroll" style="position:absolute;inset:0;overflow-y:auto;padding-top:calc(80*100cqw/300)">
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 <div class="lj-rise">
-<div style="position:relative;height:300px;background:#f5f5f5">
+<div style="position:relative;height:calc(300*100cqw/300);background:#f5f5f5">
 <img src="./assets/67304d12e5f46ce73ee518058ddd0d4d.webp" alt="Coleção LAVYNG Fitwear" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block">
-<div style="position:absolute;left:16px;right:16px;bottom:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-<span style="font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#fff">Nova coleção</span>
-<span style="font-size:24px;font-weight:700;line-height:1.1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)">Feita pra treinar.</span>
-<span style="background:#fff;color:#111;padding:9px 16px;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase">Comprar agora</span>
+<div style="position:absolute;left:calc(16*100cqw/300);right:calc(16*100cqw/300);bottom:calc(18*100cqw/300);display:flex;flex-direction:column;gap:calc(10*100cqw/300);align-items:flex-start">
+<span style="font-size:calc(11*100cqw/300);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#fff">Nova coleção</span>
+<span style="font-size:calc(24*100cqw/300);font-weight:700;line-height:1.1;color:#fff;text-shadow:0 calc(2*100cqw/300) calc(12*100cqw/300) rgba(0,0,0,.4)">Feita pra treinar.</span>
+<span style="background:#fff;color:#111;padding:calc(9*100cqw/300) calc(16*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.15em;text-transform:uppercase">Comprar agora</span>
 </div>
 </div>
-<p style="margin:22px 16px 14px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase">Conjunto Brenda</p>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;padding:0 16px 28px">
+<p style="margin:calc(22*100cqw/300) calc(16*100cqw/300) calc(14*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.2em;text-transform:uppercase">Conjunto Brenda</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(18*100cqw/300) calc(10*100cqw/300);padding:0 calc(16*100cqw/300) calc(28*100cqw/300)">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
 <button type="button" onClick="{{p.open}}" style="border:0;background:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:#111">
 <span style="display:block;position:relative;aspect-ratio:3/4;background:#f5f5f5;overflow:hidden"><img src="{{p.img}}" alt="{{p.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span>
-<span style="display:block;margin-top:10px;font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#777">{{p.kind}}</span>
-<span style="display:block;margin-top:2px;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase">Conjunto Brenda</span>
-<span style="display:block;margin-top:2px;font-size:13px;font-weight:500">{{p.price}}</span>
+<span style="display:block;margin-top:calc(10*100cqw/300);font-size:calc(10*100cqw/300);font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#777">{{p.kind}}</span>
+<span style="display:block;margin-top:calc(2*100cqw/300);font-size:calc(12*100cqw/300);font-weight:600;letter-spacing:.03em;text-transform:uppercase">Conjunto Brenda</span>
+<span style="display:block;margin-top:calc(2*100cqw/300);font-size:calc(13*100cqw/300);font-weight:500">{{p.price}}</span>
 </button>
 </sc-for>
 </div>
@@ -58,32 +58,32 @@ body{margin:0}
 </sc-if>
 
 <sc-if value="{{isProduto}}" hint-placeholder-val="{{ false }}">
-<div class="lj-rise" style="padding-bottom:28px">
+<div class="lj-rise" style="padding-bottom:calc(28*100cqw/300)">
 <div style="aspect-ratio:3/4;background:#f5f5f5"><img src="{{cur.img}}" alt="{{cur.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-<div style="padding:18px 16px 0;display:flex;flex-direction:column;gap:14px">
-<div><p style="margin:0;font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#777">{{cur.kind}}</p><h1 style="margin:4px 0 0;font-size:16px;font-weight:700;letter-spacing:.03em;text-transform:uppercase">Conjunto Brenda</h1><p style="margin:6px 0 0;font-size:15px;font-weight:600">{{cur.price}}</p><p style="margin:2px 0 0;font-size:12px;color:#777">ou [N]x no cartão</p></div>
-<div><p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase">Cor: <span style="font-weight:500;color:#777">{{cur.color}}</span></p>
-<div style="display:flex;gap:8px"><sc-for list="{{swatches}}" as="w" hint-placeholder-count="5"><button type="button" aria-label="{{w.color}}" aria-pressed="{{w.on}}" onClick="{{w.open}}" style="width:32px;height:32px;border-radius:50%;cursor:pointer;background:{{w.hex}};border:{{w.border}};box-shadow:inset 0 0 0 2px #fff"></button></sc-for></div></div>
-<div><p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase">Tamanho</p>
-<div style="display:flex;gap:6px"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="4"><button type="button" aria-pressed="{{z.on}}" onClick="{{z.pick}}" style="flex:1;height:44px;cursor:pointer;font:600 12px 'Plus Jakarta Sans',Arial,sans-serif;background:{{z.bg}};color:{{z.fg}};border:1px solid #111">{{z.s}}</button></sc-for></div>
-<sc-if value="{{needSize}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:8px 0 0;font-size:12px;color:#e2637d">Escolha um tamanho.</p></sc-if></div>
-<button type="button" onClick="{{addBag}}" style="height:50px;border:0;background:#111;color:#fff;cursor:pointer;font:600 12px 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase">{{addLabel}}</button>
-<p style="margin:0;font-size:12px;line-height:1.5;color:#777">Tecido com compressão e toque macio, cintura alta que não desce no agachamento.</p>
+<div style="padding:calc(18*100cqw/300) calc(16*100cqw/300) 0;display:flex;flex-direction:column;gap:calc(14*100cqw/300)">
+<div><p style="margin:0;font-size:calc(10*100cqw/300);font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#777">{{cur.kind}}</p><h1 style="margin:calc(4*100cqw/300) 0 0;font-size:calc(16*100cqw/300);font-weight:700;letter-spacing:.03em;text-transform:uppercase">Conjunto Brenda</h1><p style="margin:calc(6*100cqw/300) 0 0;font-size:calc(15*100cqw/300);font-weight:600">{{cur.price}}</p><p style="margin:calc(2*100cqw/300) 0 0;font-size:calc(12*100cqw/300);color:#777">ou [N]x no cartão</p></div>
+<div><p style="margin:0 0 calc(8*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.15em;text-transform:uppercase">Cor: <span style="font-weight:500;color:#777">{{cur.color}}</span></p>
+<div style="display:flex;gap:calc(8*100cqw/300)"><sc-for list="{{swatches}}" as="w" hint-placeholder-count="5"><button type="button" aria-label="{{w.color}}" aria-pressed="{{w.on}}" onClick="{{w.open}}" style="width:calc(32*100cqw/300);height:calc(32*100cqw/300);border-radius:50%;cursor:pointer;background:{{w.hex}};border:{{w.border}};box-shadow:inset 0 0 0 calc(2*100cqw/300) #fff"></button></sc-for></div></div>
+<div><p style="margin:0 0 calc(8*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.15em;text-transform:uppercase">Tamanho</p>
+<div style="display:flex;gap:calc(6*100cqw/300)"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="4"><button type="button" aria-pressed="{{z.on}}" onClick="{{z.pick}}" style="flex:1;height:calc(44*100cqw/300);cursor:pointer;font:600 calc(12*100cqw/300) 'Plus Jakarta Sans',Arial,sans-serif;background:{{z.bg}};color:{{z.fg}};border:calc(1*100cqw/300) solid #111">{{z.s}}</button></sc-for></div>
+<sc-if value="{{needSize}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:calc(8*100cqw/300) 0 0;font-size:calc(12*100cqw/300);color:#e2637d">Escolha um tamanho.</p></sc-if></div>
+<button type="button" onClick="{{addBag}}" style="height:calc(50*100cqw/300);border:0;background:#111;color:#fff;cursor:pointer;font:600 calc(12*100cqw/300) 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase">{{addLabel}}</button>
+<p style="margin:0;font-size:calc(12*100cqw/300);line-height:1.5;color:#777">Tecido com compressão e toque macio, cintura alta que não desce no agachamento.</p>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{isBag}}" hint-placeholder-val="{{ false }}">
-<div class="lj-rise" style="padding:20px 16px 28px">
-<h1 style="margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Sacola ({{bagCount}})</h1>
-<sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin:30px 0;text-align:center;font-size:13px;color:#777">Sua sacola está vazia.</p></sc-if>
-<div style="display:flex;flex-direction:column;gap:14px">
+<div class="lj-rise" style="padding:calc(20*100cqw/300) calc(16*100cqw/300) calc(28*100cqw/300)">
+<h1 style="margin:0 0 calc(16*100cqw/300);font-size:calc(13*100cqw/300);font-weight:700;letter-spacing:.2em;text-transform:uppercase">Sacola ({{bagCount}})</h1>
+<sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin:calc(30*100cqw/300) 0;text-align:center;font-size:calc(13*100cqw/300);color:#777">Sua sacola está vazia.</p></sc-if>
+<div style="display:flex;flex-direction:column;gap:calc(14*100cqw/300)">
 <sc-for list="{{bag}}" as="b" hint-placeholder-count="1">
-<div style="display:flex;gap:12px;padding-bottom:14px;border-bottom:1px solid #e5e5e5"><img src="{{b.img}}" alt="{{b.alt}}" style="width:70px;height:93px;object-fit:cover;background:#f5f5f5"><div style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;font-weight:600;text-transform:uppercase">Conjunto Brenda</span><span style="font-size:12px;color:#777">{{b.kind}} · {{b.color}} · {{b.size}}</span><span style="font-size:13px;font-weight:500">{{b.price}}</span><button type="button" onClick="{{b.remove}}" style="align-self:flex-start;margin-top:auto;border:0;background:none;padding:4px 0;font:500 11px 'Plus Jakarta Sans',Arial,sans-serif;text-decoration:underline;color:#777;cursor:pointer">Remover</button></div></div>
+<div style="display:flex;gap:calc(12*100cqw/300);padding-bottom:calc(14*100cqw/300);border-bottom:calc(1*100cqw/300) solid #e5e5e5"><img src="{{b.img}}" alt="{{b.alt}}" style="width:calc(70*100cqw/300);height:calc(93*100cqw/300);object-fit:cover;background:#f5f5f5"><div style="flex:1;display:flex;flex-direction:column;gap:calc(3*100cqw/300)"><span style="font-size:calc(12*100cqw/300);font-weight:600;text-transform:uppercase">Conjunto Brenda</span><span style="font-size:calc(12*100cqw/300);color:#777">{{b.kind}} · {{b.color}} · {{b.size}}</span><span style="font-size:calc(13*100cqw/300);font-weight:500">{{b.price}}</span><button type="button" onClick="{{b.remove}}" style="align-self:flex-start;margin-top:auto;border:0;background:none;padding:calc(4*100cqw/300) 0;font:500 calc(11*100cqw/300) 'Plus Jakarta Sans',Arial,sans-serif;text-decoration:underline;color:#777;cursor:pointer">Remover</button></div></div>
 </sc-for>
 </div>
-<div style="margin-top:18px;display:flex;flex-direction:column;gap:6px;font-size:13px"><div style="display:flex;justify-content:space-between"><span>Frete</span><span style="color:#777">calculado no checkout</span></div><div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>[TOTAL]</span></div></div>
-<a href="https://loja-lavyng.netlify.app" style="margin-top:18px;height:50px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;text-decoration:none">Finalizar na loja</a>
+<div style="margin-top:calc(18*100cqw/300);display:flex;flex-direction:column;gap:calc(6*100cqw/300);font-size:calc(13*100cqw/300)"><div style="display:flex;justify-content:space-between"><span>Frete</span><span style="color:#777">calculado no checkout</span></div><div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>[TOTAL]</span></div></div>
+<a href="https://loja-lavyng.netlify.app" style="margin-top:calc(18*100cqw/300);height:calc(50*100cqw/300);background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(12*100cqw/300);font-weight:600;letter-spacing:.15em;text-transform:uppercase;text-decoration:none">Finalizar na loja</a>
 </div>
 </sc-if>
 </div>
@@ -107,7 +107,7 @@ class Component extends DCLogic {
       leftIcon: st.screen === 'home' ? 'M4 6h16M4 12h16M4 18h16' : 'M15 18l-6-6 6-6',
       goHome: () => this.setState({ screen: 'home' }), goBag: () => this.setState({ screen: 'bag' }),
       products: P, cur,
-      swatches: P.map((p, i) => ({ color: p.kind + ' ' + p.color, hex: p.hex, on: i === st.pid, border: i === st.pid ? '2px solid #111' : '1px solid #e5e5e5', open: p.open })),
+      swatches: P.map((p, i) => ({ color: p.kind + ' ' + p.color, hex: p.hex, on: i === st.pid, border: i === st.pid ? 'calc(2*100cqw/300) solid #111' : 'calc(1*100cqw/300) solid #e5e5e5', open: p.open })),
       sizes: ['P', 'M', 'G', 'GG'].map((s) => ({ s, on: st.size === s, bg: st.size === s ? '#111' : '#fff', fg: st.size === s ? '#fff' : '#111', pick: () => this.setState({ size: s, need: false, added: false }) })),
       needSize: st.need, addLabel: st.added ? 'Adicionado ✓' : 'Adicionar à sacola',
       addBag: () => { if (!st.size) { this.setState({ need: true }); return; } this.setState({ bag: [...st.bag, { pid: st.pid, size: st.size }], added: true }); },

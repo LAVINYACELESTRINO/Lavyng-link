@@ -146,17 +146,6 @@ class Component extends DCLogic {
       els.forEach(function(el){ el.classList.add('lv-rv'); rv.observe(el); });
     },300);
   }
-  // mockups: ajusta o zoom dos celulares à largura da tela
-  function fit(){
-    document.querySelectorAll('div[style*="border-radius:35px"]:not([data-cq])').forEach(function(f){
-      var z=parseFloat(f.dataset.lvZoom||'1');
-      var w=f.getBoundingClientRect().width/z;
-      if(!w) return;
-      var box=f.closest('main')||document.body; var W=box.clientWidth-32; var target=Math.min(Math.max(W*0.8,220),480); var nz=target/w;
-      if(Math.abs(nz-z)>0.01){ f.style.zoom=nz; f.dataset.lvZoom=nz; }
-    });
-  }
-  fit(); window.addEventListener('load',fit); window.addEventListener('orientationchange',function(){setTimeout(fit,300);});
 })();
 </script>
 </body>
