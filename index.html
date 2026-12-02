@@ -28,6 +28,7 @@ section{scroll-margin-top:72px}
 .lv-bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 0;margin:0 -16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .lv-pill{padding:11px 16px;border-radius:999px;font-weight:700;font-size:13px;opacity:1;transform:scale(.96);transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease;box-shadow:0 0 0 0 transparent}
 .lv-pill.on{opacity:1;transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(19,19,22,.35)}
+.lv-pill{width:clamp(96px,30vw,120px);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lv-pill{transition:none}}
 main p,main h2{max-width:440px}
 
