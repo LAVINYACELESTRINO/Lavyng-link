@@ -148,7 +148,7 @@ class Component extends DCLogic {
   }
   // mockups: ajusta o zoom dos celulares à largura da tela
   function fit(){
-    document.querySelectorAll('div[style*="border-radius:35px"]').forEach(function(f){
+    document.querySelectorAll('div[style*="border-radius:35px"]:not([data-cq])').forEach(function(f){
       var z=parseFloat(f.dataset.lvZoom||'1');
       var w=f.getBoundingClientRect().width/z;
       if(!w) return;
