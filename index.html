@@ -124,5 +124,21 @@ class Component extends DCLogic {
   }, 250);
 })();
 </script>
+<script>
+(function(){
+  var TARGET = 270; // largura desejada do celular, em px
+  function fit(){
+    document.querySelectorAll('div[style*="border-radius:35px"]').forEach(function(f){
+      var z = parseFloat(f.dataset.lvZoom || '1');
+      var w = f.getBoundingClientRect().width / z;
+      if (!w) return;
+      var nz = TARGET / w;
+      if (Math.abs(nz - z) > 0.01) { f.style.zoom = nz; f.dataset.lvZoom = nz; }
+    });
+  }
+  setInterval(fit, 500);
+  window.addEventListener('resize', fit);
+})();
+</script>
 </body>
 </html>
