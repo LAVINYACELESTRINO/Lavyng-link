@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consultoria — LAVYNG</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;font-family:Arial,Helvetica,sans-serif;color:#131316;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.shine{color:#4A4D52;background:linear-gradient(110deg,#3f4247 0%,#55585e 30%,#a9adb3 45%,#5e6168 55%,#3b3e43 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12));animation:lvshine 3.5s ease-in-out infinite;font-family:'Outfit',Arial,sans-serif;font-weight:800}
+@keyframes lvshine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.shine{animation:none}}
+.wrap{width:100%;max-width:440px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.brand h1{margin:0;display:flex;align-items:center;gap:3px;font-size:34px;letter-spacing:.07em;line-height:1}
+.brand h1 img{width:30px;height:30px}
+.brand p{margin:0;font-size:14px;line-height:1.45;color:#4B4B57}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#131316;padding:8px 12px;border-radius:999px;background:rgba(15,23,42,.06);align-self:flex-start}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:24px;color:#fff;min-height:120px;justify-content:space-between}
+.btn{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:999px;font-weight:700;font-size:15px;color:#fff}
+.kicker{font-size:12px;font-weight:700;letter-spacing:1.5px}
+.demo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.frame{position:relative;width:100%;height:var(--h,600px);overflow:hidden}
+.frame iframe{position:absolute;left:50%;top:0;width:300px;height:600px;border:0;transform-origin:top center;transform:translateX(-50%) scale(var(--s,1))}
+.note{margin:0;font-size:12px;color:#4B4B57;text-align:center}
+</style>
+</head><body><main class="wrap">
+<div class="brand">
+<h1><span class="shine">LAVYNG</span><img src="./assets/be42c80c61302737749cf603e717c39a.svg" alt="Verificado"></h1>
+<p><strong>por Lavínya Celestrino</strong></p>
+</div><a class="back" href="./">← Início</a>
+<div><span class="kicker">02 · ACOMPANHAMENTO INDIVIDUAL</span></div>
+<h2 style="margin:0;font-size:26px;line-height:1.1">Lavyng <span style="color:#C2370A">Consultoria</span></h2>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#2A2A33">Treino montado e ajustado por mim, só pra você, com app próprio: sua semana, seus treinos e sua evolução num lugar só.</p>
+<div class="demo"><div class="frame"><iframe src="./demo-consultoria.html" title="Demo Lavyng Consultoria"></iframe></div><p class="note">Toque e explore, como no app.</p></div>
+<a class="btn" style="background:#131316" href="[LINK DA CONSULTORIA / WHATSAPP]">Quero minha consultoria →</a>
+</main>
+<script>
+(function(){
+  function fit(){
+    document.querySelectorAll('.frame').forEach(function(f){
+      var w=f.clientWidth, s=Math.min(w*0.82/300, 2.2);
+      f.style.setProperty('--s', s.toFixed(3));
+      f.style.setProperty('--h', (600*s).toFixed(0)+'px');
+    });
+  }
+  window.addEventListener('resize',fit); window.addEventListener('load',fit); fit();
+})();
+</script>
+</body></html>
