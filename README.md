@@ -1,10 +1,32 @@
-# LAVYNG — Link na bio
+# Link na bio — design reference
 
-Fonte da landing de link na bio (Instagram).
+This is a design mockup created in a visual design tool, exported as a
+standalone page. Treat it as a REFERENCE MOCKUP, not production code:
+the markup and inline styles carry the design's precise values — colors,
+font sizes, spacing, radii, shadows, layout — which an implementation
+should replicate faithfully in its own components and styling system
+rather than copy wholesale.
 
-Arquivos:
-- Main.dc.html: landing
-- Consultoria.dc.html, Easy.dc.html, Loja.dc.html: demos interativas
-- canvas.json: disposição do canvas
+## Contents
 
-Pendente: estes arquivos dependem do runtime de renderização (support.js e artefato do Claude), que não está neste repositório. Sem ele, a página não renderiza sozinha no Vercel ou no GitHub Pages.
+- `Main.dc.html` — the artboard (a Design Component: an `<x-dc>`
+  template + a small logic class). The values to replicate live in its
+  inline `style="…"` attributes and the `<helmet><style>` block.
+- `Consultoria.dc.html` — referenced resource
+- `Easy.dc.html` — referenced resource
+- `Loja.dc.html` — referenced resource
+- `assets/` — files uploaded to the design (images, fonts, media)
+- `support.js`, `vendor/react*.js` — the runtime that renders the
+  component in a browser; not part of the design.
+
+## Uploaded files
+
+Images, fonts and media uploaded to the design are written once each under
+`assets/` — 7 in this export — and the exported files refer to them there. A
+reference a script puts together while the page runs (for example
+`"/_blob/" + id`) is not rewritten and does not load from this folder.
+
+## Viewing
+
+Serve the folder (e.g. `python3 -m http.server`) and open `Main.dc.html`;
+some browsers block the scripts over file://.
