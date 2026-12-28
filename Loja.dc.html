@@ -43,13 +43,13 @@ body{margin:0}
 <span style="background:#fff;color:#111;padding:calc(9*100cqw/300) calc(16*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.15em;text-transform:uppercase">Comprar agora</span>
 </div>
 </div>
-<p style="margin:calc(22*100cqw/300) calc(16*100cqw/300) calc(14*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.2em;text-transform:uppercase">Conjunto Brenda</p>
+<p style="margin:calc(22*100cqw/300) calc(16*100cqw/300) calc(14*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.2em;text-transform:uppercase">Peças em destaque</p>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(18*100cqw/300) calc(10*100cqw/300);padding:0 calc(16*100cqw/300) calc(28*100cqw/300)">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
 <button type="button" onClick="{{p.open}}" style="border:0;background:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:#111">
 <span style="display:block;position:relative;aspect-ratio:3/4;background:#f5f5f5;overflow:hidden"><img src="{{p.img}}" alt="{{p.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span>
 <span style="display:block;margin-top:calc(10*100cqw/300);font-size:calc(10*100cqw/300);font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#777">{{p.kind}}</span>
-<span style="display:block;margin-top:calc(2*100cqw/300);font-size:calc(12*100cqw/300);font-weight:600;letter-spacing:.03em;text-transform:uppercase">Conjunto Brenda</span>
+<span style="display:block;margin-top:calc(2*100cqw/300);font-size:calc(12*100cqw/300);font-weight:600;letter-spacing:.03em;text-transform:uppercase">{{p.name}}</span>
 <span style="display:block;margin-top:calc(2*100cqw/300);font-size:calc(13*100cqw/300);font-weight:500">{{p.price}}</span>
 </button>
 </sc-for>
@@ -61,7 +61,7 @@ body{margin:0}
 <div class="lj-rise" style="padding-bottom:calc(28*100cqw/300)">
 <div style="aspect-ratio:3/4;background:#f5f5f5"><img src="{{cur.img}}" alt="{{cur.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div style="padding:calc(18*100cqw/300) calc(16*100cqw/300) 0;display:flex;flex-direction:column;gap:calc(14*100cqw/300)">
-<div><p style="margin:0;font-size:calc(10*100cqw/300);font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#777">{{cur.kind}}</p><h1 style="margin:calc(4*100cqw/300) 0 0;font-size:calc(16*100cqw/300);font-weight:700;letter-spacing:.03em;text-transform:uppercase">Conjunto Brenda</h1><p style="margin:calc(6*100cqw/300) 0 0;font-size:calc(15*100cqw/300);font-weight:600">{{cur.price}}</p><p style="margin:calc(2*100cqw/300) 0 0;font-size:calc(12*100cqw/300);color:#777">ou [N]x no cartão</p></div>
+<div><p style="margin:0;font-size:calc(10*100cqw/300);font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#777">{{cur.kind}}</p><h1 style="margin:calc(4*100cqw/300) 0 0;font-size:calc(16*100cqw/300);font-weight:700;letter-spacing:.03em;text-transform:uppercase">{{cur.name}}</h1><p style="margin:calc(6*100cqw/300) 0 0;font-size:calc(15*100cqw/300);font-weight:600">{{cur.price}}</p></div>
 <div><p style="margin:0 0 calc(8*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.15em;text-transform:uppercase">Cor: <span style="font-weight:500;color:#777">{{cur.color}}</span></p>
 <div style="display:flex;gap:calc(8*100cqw/300)"><sc-for list="{{swatches}}" as="w" hint-placeholder-count="5"><button type="button" aria-label="{{w.color}}" aria-pressed="{{w.on}}" onClick="{{w.open}}" style="width:calc(32*100cqw/300);height:calc(32*100cqw/300);border-radius:50%;cursor:pointer;background:{{w.hex}};border:{{w.border}};box-shadow:inset 0 0 0 calc(2*100cqw/300) #fff"></button></sc-for></div></div>
 <div><p style="margin:0 0 calc(8*100cqw/300);font-size:calc(11*100cqw/300);font-weight:600;letter-spacing:.15em;text-transform:uppercase">Tamanho</p>
@@ -79,10 +79,10 @@ body{margin:0}
 <sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin:calc(30*100cqw/300) 0;text-align:center;font-size:calc(13*100cqw/300);color:#777">Sua sacola está vazia.</p></sc-if>
 <div style="display:flex;flex-direction:column;gap:calc(14*100cqw/300)">
 <sc-for list="{{bag}}" as="b" hint-placeholder-count="1">
-<div style="display:flex;gap:calc(12*100cqw/300);padding-bottom:calc(14*100cqw/300);border-bottom:calc(1*100cqw/300) solid #e5e5e5"><img src="{{b.img}}" alt="{{b.alt}}" style="width:calc(70*100cqw/300);height:calc(93*100cqw/300);object-fit:cover;background:#f5f5f5"><div style="flex:1;display:flex;flex-direction:column;gap:calc(3*100cqw/300)"><span style="font-size:calc(12*100cqw/300);font-weight:600;text-transform:uppercase">Conjunto Brenda</span><span style="font-size:calc(12*100cqw/300);color:#777">{{b.kind}} · {{b.color}} · {{b.size}}</span><span style="font-size:calc(13*100cqw/300);font-weight:500">{{b.price}}</span><button type="button" onClick="{{b.remove}}" style="align-self:flex-start;margin-top:auto;border:0;background:none;padding:calc(4*100cqw/300) 0;font:500 calc(11*100cqw/300) 'Plus Jakarta Sans',Arial,sans-serif;text-decoration:underline;color:#777;cursor:pointer">Remover</button></div></div>
+<div style="display:flex;gap:calc(12*100cqw/300);padding-bottom:calc(14*100cqw/300);border-bottom:calc(1*100cqw/300) solid #e5e5e5"><img src="{{b.img}}" alt="{{b.alt}}" style="width:calc(70*100cqw/300);height:calc(93*100cqw/300);object-fit:cover;background:#f5f5f5"><div style="flex:1;display:flex;flex-direction:column;gap:calc(3*100cqw/300)"><span style="font-size:calc(12*100cqw/300);font-weight:600;text-transform:uppercase">{{p.name}}</span><span style="font-size:calc(12*100cqw/300);color:#777">{{b.kind}} · {{b.color}} · {{b.size}}</span><span style="font-size:calc(13*100cqw/300);font-weight:500">{{b.price}}</span><button type="button" onClick="{{b.remove}}" style="align-self:flex-start;margin-top:auto;border:0;background:none;padding:calc(4*100cqw/300) 0;font:500 calc(11*100cqw/300) 'Plus Jakarta Sans',Arial,sans-serif;text-decoration:underline;color:#777;cursor:pointer">Remover</button></div></div>
 </sc-for>
 </div>
-<div style="margin-top:calc(18*100cqw/300);display:flex;flex-direction:column;gap:calc(6*100cqw/300);font-size:calc(13*100cqw/300)"><div style="display:flex;justify-content:space-between"><span>Frete</span><span style="color:#777">calculado no checkout</span></div><div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>[TOTAL]</span></div></div>
+<div style="margin-top:calc(18*100cqw/300);display:flex;flex-direction:column;gap:calc(6*100cqw/300);font-size:calc(13*100cqw/300)"><div style="display:flex;justify-content:space-between"><span>Frete</span><span style="color:#777">calculado no checkout</span></div><div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>{{bagTotal}}</span></div></div>
 <a href="https://loja-lavyng.netlify.app" style="margin-top:calc(18*100cqw/300);height:calc(50*100cqw/300);background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(12*100cqw/300);font-weight:600;letter-spacing:.15em;text-transform:uppercase;text-decoration:none">Finalizar na loja</a>
 </div>
 </sc-if>
@@ -95,12 +95,11 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state;
     const P = [
-      { kind: 'Calça', color: 'Azul', hex: '#2f6bd8', img: './assets/3e700ad02f49d45ab5d792d9151d1c46.webp' },
-      { kind: 'Short', color: 'Bordô', hex: '#8e1f2c', img: './assets/40826a880d24ebb0826f008ae4de6b4a.webp' },
-      { kind: 'Calça', color: 'Rosê', hex: '#d9a3b4', img: './assets/7e163d36467dd0ed05baf7dbd8f22001.webp' },
-      { kind: 'Short', color: 'Preto', hex: '#111111', img: './assets/70eacf07a3f5a592365f088447ba6e55.webp' },
-      { kind: 'Calça', color: 'Branco', hex: '#ececec', img: './assets/ebe3a34a2e5381ea4b0ccdfc62ea6af6.webp' }
-    ].map((p, i) => ({ ...p, price: 'R$ [PREÇO]', alt: 'Conjunto Brenda ' + p.kind.toLowerCase() + ' ' + p.color.toLowerCase(), open: () => this.setState({ screen: 'produto', pid: i, size: null, need: false, added: false }) }));
+      { name: 'Conj.Short Dani Peach Fuzz', kind: 'Conjunto short', color: 'Peach Fuzz', hex: '#f2c49b', price: 'R$ 258,99', priceNum: 258.99, img: 'https://acdn-us.mitiendanube.com/stores/002/053/930/products/34-98e3bf2b5032f6a82917866500876868-1024-1024.webp' },
+      { name: 'Conjunto Short Eva Verde Militar', kind: 'Conjunto short', color: 'Verde Militar', hex: '#5a6148', price: 'R$ 258,99', priceNum: 258.99, img: 'https://acdn-us.mitiendanube.com/stores/002/053/930/products/5-aeaa77232e74572d8b17730782512498-1024-1024.webp' },
+      { name: 'Macacão Curto Gaia Rosa Ballet', kind: 'Macacão curto', color: 'Rosa Ballet', hex: '#f4a9c0', price: 'R$ 279,98', priceNum: 279.98, img: 'https://acdn-us.mitiendanube.com/stores/002/053/930/products/1-4ec744fc0a75a6344417882645941161-1024-1024.webp' },
+      { name: 'Conjunto Basic Royal', kind: 'Conjunto', color: 'Royal', hex: '#2f4bd8', price: 'R$ 299,98', priceNum: 299.98, img: 'https://acdn-us.mitiendanube.com/stores/002/053/930/products/3-35540bae6dbc9baab417811988487287-1024-1024.webp' }
+    ].map((p, i) => ({ ...p, alt: p.name, open: () => this.setState({ screen: 'produto', pid: i, size: null, need: false, added: false }) }));
     const cur = P[st.pid];
     return {
       isHome: st.screen === 'home', isProduto: st.screen === 'produto', isBag: st.screen === 'bag',
@@ -112,7 +111,7 @@ class Component extends DCLogic {
       needSize: st.need, addLabel: st.added ? 'Adicionado ✓' : 'Adicionar à sacola',
       addBag: () => { if (!st.size) { this.setState({ need: true }); return; } this.setState({ bag: [...st.bag, { pid: st.pid, size: st.size }], added: true }); },
       bag: st.bag.map((b, i) => ({ ...P[b.pid], size: b.size, remove: () => this.setState({ bag: st.bag.filter((_, j) => j !== i) }) })),
-      bagCount: st.bag.length, hasBag: st.bag.length > 0, bagEmpty: st.bag.length === 0
+      bagTotal: 'R$ ' + st.bag.reduce((t, b) => t + P[b.pid].priceNum, 0).toFixed(2).replace('.', ','), bagCount: st.bag.length, hasBag: st.bag.length > 0, bagEmpty: st.bag.length === 0
     };
   }
 }
